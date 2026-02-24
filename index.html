@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>八块田的工具铺子</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-start: #EDEFFA;
+            --bg-end: #EFE7FB;
+            --card-bg: #ffffff;
+            --card-hover: #f8f9fc;
+            --text-primary: #232E40;
+            --text-secondary: #6B7280;
+            --border-color: #E5E7EB;
+            --accent: #8B5CF6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .header-intro {
+            color: var(--text-secondary);
+            font-size: 17px;
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .cards-list {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s ease;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card:hover {
+            background: var(--card-hover);
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-rank {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .card-arrow {
+            color: var(--text-secondary);
+            font-size: 18px;
+            transition: transform 0.2s ease;
+            align-self: flex-start;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        .wechat-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+            margin-top: 48px;
+            padding: 24px;
+        }
+
+        .wechat-qr {
+            max-width: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .wechat-qr img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .wechat-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .wechat-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 0 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .header-intro {
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 48px 16px;
+            }
+
+            .cards-list {
+                flex-direction: column;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card h3 {
+                font-size: 15px;
+            }
+
+            .card p {
+                font-size: 13px;
+            }
+
+            .wechat-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>欢迎来到八块田的<br>工具铺子</h1>
+            <p class="header-intro">首先，我并不是一个程序员，我只是一个喜欢折腾的人，目前在乡下老家摸索迷茫中。得益于 AI 大模型的发展，我现在也能实现一些之前不敢想的想法了。目前有两款自研工具，分别是用于宴席的电子礼金簿和用于微信公众号排版的助手，实际上，这两款产品在已经有不少类似产品了，但是，功能上不是很能满足我的需求。心里想着不如自己做一个也算是对新事物的一种尝试。于是有了这两款工具。他们或许并不完善，但是，我会持续优化他们，也欢迎大家给我反馈。</p>
+        </header>
+
+        <main>
+            <h2 class="section-title">工具目录</h2>
+            <div class="cards-list">
+                <a href="https://mp.weixin.qq.com/s/_DdVH1kA7U7Vi9XSdn7_Aw" target="_blank" rel="noopener noreferrer" class="card">
+                    <span class="card-rank">#1</span>
+                    <div class="card-content">
+                        <h3>电子礼金簿</h3>
+                        <p>源于宴席真实记账需求，帮你轻松管理宴席上的礼金往来，支持数据导出与统计。</p>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </a>
+
+                <a href="https://tuo21.github.io/markdown-2-wechat-editor-pro/" target="_blank" rel="noopener noreferrer" class="card">
+                    <span class="card-rank">#2</span>
+                    <div class="card-content">
+                        <h3>微信公众号排版助手</h3>
+                        <p>高度自定义的公众号排版工具，支持MD格式粘贴，点开即用，让你的文章更个性化。</p>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="wechat-section">
+                <div class="wechat-qr">
+                    <img src="image/wei-QR.png" alt="微信公众号二维码">
+                </div>
+                <div class="wechat-content">
+                    <h3>关注公众号</h3>
+                    <p>关注公众号，有更多的工具更新和使用技巧。</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 八块田的工具铺子</p>
+        </footer>
+    </div>
+</body>
+</html>
